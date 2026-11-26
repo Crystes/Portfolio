@@ -3,27 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akinmoyero Bamidele</title>
-<meta name="description" content="Akinmoyero Bamidele — Embedded systems engineer, and video editor & content creator. Based in Lagos, Nigeria.">
+<title>Akinmoyero Bamidele — Embedded Systems Engineer | PCB Design, Firmware &amp; IoT</title>
+<meta name="description" content="Freelance embedded systems engineer in Lagos, Nigeria. Custom PCB design, C/C++ firmware, IoT integration and 3D-printable enclosures for ESP32, PIC and STM32 products, delivered end to end.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0e0d;
-    --bg-panel:#0f1513;
-    --bg-panel-hi:#141c19;
-    --line:#20302b;
-    --text:#d3ddd8;
-    --text-dim:#7c8d86;
-    --text-faint:#4d5b56;
-    --green:#39ff88;
-    --green-dim:#1fa85e;
-    --cyan:#5be3ff;
-    --amber:#ffb454;
-    --red:#ff5f56;
-    --yellow:#ffbd2e;
-    --dot-green:#27c93f;
+    --bg:#121212;
+    --bg-panel:#1e1e1e;
+    --bg-panel-hi:#2a2a2a;
+    --line:#333333;
+    --text:#e0e0e0;
+    --text-dim:#a0a0a0;
+    --text-faint:#666666;
+    --green:#4ade80;
+    --cyan:#38bdf8;
+    --amber:#fbbf24;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{ scroll-behavior:smooth; }
@@ -32,218 +28,189 @@
     font-family:'JetBrains Mono',monospace;
     line-height:1.6; overflow-x:hidden; font-size:15px;
   }
-  ::selection{ background:var(--green); color:#04140a; }
+  ::selection{ background:var(--green); color:#111111; }
   a{ color:inherit; text-decoration:none; }
-  img{ max-width:100%; display:block; }
+  img{ max-width:100%; display:block; border-radius: 4px; }
   .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; }
-  .accent{ color:var(--green); }
-  .cyan{ color:var(--cyan); }
-  .amber{ color:var(--amber); }
   .dim{ color:var(--text-dim); }
-
-  .cursor-blink{ display:inline-block; width:.55em; height:1.05em; background:var(--green); vertical-align:text-bottom; animation:blink 1s step-end infinite; margin-left:2px; }
-  @keyframes blink{ 0%,49%{ opacity:1; } 50%,100%{ opacity:0; } }
 
   /* ---------- reveal ---------- */
   .reveal{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
   .reveal.visible{ opacity:1; transform:translateY(0); }
 
-  /* ---------- terminal window ---------- */
-  .term{
-    border:1px solid var(--line); border-radius:8px; background:var(--bg-panel);
-    box-shadow:0 30px 60px -30px rgba(0,0,0,.7);
-    overflow:hidden;
+  /* ---------- cards ---------- */
+  .card {
+    border: 1px solid var(--line); 
+    border-radius: 12px; 
+    background: var(--bg-panel);
+    padding: 32px;
+    transition: border-color 0.3s ease;
   }
-  .term-bar{
-    display:flex; align-items:center; gap:8px; padding:11px 14px; background:var(--bg-panel-hi);
-    border-bottom:1px solid var(--line);
-  }
-  .term-dot{ width:11px; height:11px; border-radius:50%; }
-  .term-dot.r{ background:var(--red); } .term-dot.y{ background:var(--yellow); } .term-dot.g{ background:var(--dot-green); }
-  .term-title{ margin-left:8px; font-size:.72rem; color:var(--text-dim); letter-spacing:.02em; }
-  .term-body{ padding:22px 24px; font-size:.9rem; }
-  .term-body .ln{ margin-bottom:6px; }
-  .prompt{ color:var(--green); }
-  .prompt .path{ color:var(--cyan); }
+  .card:hover { border-color: #444; }
 
   /* ---------- header / nav ---------- */
   header{
     position:fixed; top:0; left:0; right:0; z-index:60;
-    background:rgba(10,14,13,.9); backdrop-filter:blur(8px);
+    background:rgba(18,18,18,0.9); backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  nav{ max-width:1120px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; }
-  .nav-left{ display:flex; align-items:center; gap:10px; }
-  .nav-dots{ display:flex; gap:6px; }
-  .nav-dots span{ width:10px; height:10px; border-radius:50%; }
-  .nav-dots span:nth-child(1){ background:var(--red); } .nav-dots span:nth-child(2){ background:var(--yellow); } .nav-dots span:nth-child(3){ background:var(--dot-green); }
-  .nav-brand{ font-size:.78rem; color:var(--text-dim); }
-  .nav-brand b{ color:var(--text); font-weight:600; }
+  nav{ max-width:1120px; margin:0 auto; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-brand{ font-size:1rem; color:var(--text); font-weight:600; letter-spacing: -0.02em; }
   .navlinks{ display:flex; gap:26px; list-style:none; }
-  .navlinks a{ font-size:.78rem; color:var(--text-dim); transition:color .2s; }
+  .navlinks a{ font-size:.85rem; color:var(--text-dim); transition:color .2s; font-weight: 500;}
   .navlinks a:hover{ color:var(--green); }
-  .navtoggle{ display:none; background:none; border:1px solid var(--line); color:var(--text); width:36px; height:36px; cursor:pointer; }
+  .navtoggle{ display:none; background:none; border:1px solid var(--line); color:var(--text); width:36px; height:36px; border-radius: 6px; cursor:pointer; }
   @media(max-width:820px){
-    .navlinks{ display:none; position:absolute; top:56px; left:0; right:0; background:var(--bg); flex-direction:column; padding:20px 32px; gap:16px; border-bottom:1px solid var(--line); }
+    .navlinks{ display:none; position:absolute; top:60px; left:0; right:0; background:var(--bg); flex-direction:column; padding:20px 32px; gap:16px; border-bottom:1px solid var(--line); }
     .navlinks.open{ display:flex; }
     .navtoggle{ display:block; }
   }
 
   /* ---------- hero ---------- */
-  .hero{ padding:130px 0 90px; }
-  .hero-grid{ display:grid; grid-template-columns:1.25fr .95fr; gap:36px; align-items:start; }
-  @media(max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
-  .hero .term-body{ min-height:250px; }
-  .hero-role{ margin-top:2px; }
-  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; margin-top:22px; }
+  .hero{ padding:140px 0 90px; }
+  .hero-grid{ display:grid; grid-template-columns:1.3fr 0.9fr; gap:40px; align-items:center; }
+  @media(max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap: 30px; } }
+  
+  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; margin-top:32px; }
   .btn{
-    font-family:'JetBrains Mono',monospace; font-size:.82rem; padding:12px 20px; border-radius:5px;
-    border:1px solid var(--line); display:inline-flex; align-items:center; gap:8px; transition:all .25s ease;
+    font-family:'JetBrains Mono',monospace; font-size:.9rem; padding:12px 24px; border-radius:6px;
+    border:1px solid var(--line); display:inline-flex; align-items:center; gap:8px; transition:all .2s ease;
+    cursor:pointer; font-weight: 500;
   }
-  .btn-solid{ background:var(--green); color:#04140a; border-color:var(--green); font-weight:600; }
-  .btn-solid:hover{ background:var(--cyan); border-color:var(--cyan); }
-  .btn-line{ color:var(--text); }
-  .btn-line:hover{ border-color:var(--green); color:var(--green); }
+  .btn-solid{ background:var(--text); color:#111111; border-color:var(--text); }
+  .btn-solid:hover{ background:var(--bg-panel); color:var(--text); border-color:var(--line); }
+  .btn-line{ color:var(--text); background: var(--bg-panel); }
+  .btn-line:hover{ border-color:var(--text); }
 
-  .webcam{ position:sticky; top:130px; }
-  .webcam .thumb{ aspect-ratio:3/4; overflow:hidden; background:#000; }
+  .btn-contact{ 
+    background:var(--green); 
+    color:#111111 !important; 
+    border:1px solid var(--green); 
+    font-weight:600; 
+    border-radius: 6px;
+    padding: 12px 24px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-contact:hover{ 
+    background:var(--bg-panel-hi); 
+    color:var(--green) !important; 
+  }
+  .btn-repo{
+    font-size:.8rem; padding:8px 16px; border-radius:6px; background:var(--bg-panel);
+    border:1px solid var(--line); color:var(--text); transition:all .2s ease; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-repo:hover{ border-color:var(--cyan); color:var(--cyan); background:rgba(56,189,248,0.05); }
+
+  .webcam .thumb{ aspect-ratio:4/5; overflow:hidden; border-radius: 12px; border: 1px solid var(--line); }
   .webcam .thumb img{ width:100%; height:100%; object-fit:cover; object-position:center 14%; }
-  .webcam .term-title .rec{ color:var(--red); }
-
-  .hero-marquee{ overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:60px; padding:14px 0; }
-  .hmt{ display:flex; gap:44px; width:max-content; animation:marquee 24s linear infinite; }
-  .hmt span{ font-size:.78rem; color:var(--text-faint); white-space:nowrap; }
-  .hmt span b{ color:var(--green-dim); }
-  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
 
   /* ---------- sections ---------- */
-  section{ padding:100px 0; }
-  .sec-head{ margin-bottom:44px; }
-  .sec-cmd{ font-size:.85rem; color:var(--text-dim); margin-bottom:14px; }
-  .sec-cmd .prompt{ margin-right:6px; }
-  .sec-title{ font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; letter-spacing:-.01em; }
-  .sec-sub{ color:var(--text-dim); max-width:64ch; margin-top:14px; font-size:.92rem; }
+  section{ padding:90px 0; }
+  .sec-head{ margin-bottom:40px; }
+  .sec-title{ font-size:clamp(1.8rem,4vw,2.2rem); font-weight:700; letter-spacing:-.02em; color: #fff; }
+  .sec-sub{ color:var(--text-dim); max-width:64ch; margin-top:12px; font-size:.95rem; line-height: 1.7; }
 
   /* ---------- about ---------- */
   .about-grid{ display:grid; grid-template-columns:1fr 1.5fr; gap:44px; }
   @media(max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
   .kv{ margin-bottom:26px; }
-  .kv .k{ color:var(--text-faint); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; display:block; margin-bottom:10px; }
-  .chip-row{ display:flex; flex-wrap:wrap; gap:9px; }
+  .kv .k{ color:var(--text-dim); font-size:.8rem; font-weight:600; display:block; margin-bottom:12px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
   .chip{
-    font-size:.78rem; padding:7px 13px; border:1px solid var(--line); border-radius:4px; background:var(--bg-panel);
-    transition:border-color .2s, color .2s;
+    font-size:.85rem; padding:8px 14px; border:1px solid var(--line); border-radius:6px; background:var(--bg-panel);
+    color: var(--text);
   }
-  .chip:hover{ border-color:var(--green); color:var(--green); }
-  .chip::before{ content:"# "; color:var(--text-faint); }
 
   /* ---------- projects ---------- */
-  .proj-row{
-    display:flex; justify-content:space-between; align-items:center; gap:20px;
-    padding:16px 0; border-bottom:1px solid var(--line); font-size:.88rem;
-  }
-  .proj-row .name{ color:var(--text); }
-  .proj-row .name::before{ content:""; color:var(--text-faint); }
-  .proj-row .meta{ color:var(--text-faint); font-size:.76rem; white-space:nowrap; }
+  .proj-header-action{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
+  .proj-detail{ margin-bottom:24px; }
+  .proj-detail .desc{ color:var(--text-dim); font-size:.95rem; max-width:75ch; margin:16px 0 24px; line-height: 1.7; }
+  .proj-tags-inline{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px;}
+  .proj-tags-inline span{ font-size:.75rem; color:var(--cyan); background: rgba(56,189,248,0.1); padding:4px 10px; border-radius:4px; }
 
-  .proj-detail{ margin-top:44px; }
-  .proj-detail .term-title{ display:flex; align-items:center; gap:8px; }
-  .proj-detail .desc{ color:var(--text-dim); font-size:.9rem; max-width:70ch; margin:14px 0 20px; }
-  .proj-tags-inline{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
-  .proj-tags-inline span{ font-size:.68rem; color:var(--cyan); border:1px solid var(--line); padding:4px 9px; border-radius:4px; }
+  .spec-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:24px 0; }
+  .spec-item{ background:rgba(255,255,255,0.03); border:1px solid var(--line); padding:16px; border-radius: 8px; }
+  .spec-item .k{ font-size:.75rem; color:var(--text-dim); display:block; margin-bottom:4px; }
+  .spec-item .v{ font-size:.9rem; color:var(--text); font-weight: 500;}
 
-  .spec-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin:20px 0; }
-  .spec-item{ background:var(--bg-panel); padding:14px 16px; }
-  .spec-item .k{ font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); display:block; margin-bottom:6px; }
-  .spec-item .k::before{ content:"// "; }
-  .spec-item .v{ font-size:.85rem; color:var(--text); }
-
-  .gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:20px; }
+  .gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:24px; }
   .gallery a{
-    display:block; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--bg-panel-hi);
+    display:block; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--bg-panel-hi);
     transition:transform .3s ease, border-color .3s ease;
   }
   .gallery a:hover{ transform:translateY(-4px); border-color:var(--green); }
-  .gallery .thumb{ aspect-ratio:4/3; background:#f5f2ea; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .gallery .thumb{ aspect-ratio:4/3; background:#111; display:flex; align-items:center; justify-content:center; overflow:hidden; }
   .gallery .thumb img{ width:100%; height:100%; object-fit:contain; }
   .gallery figcaption{
-    padding:9px 13px; border-top:1px solid var(--line); font-size:.68rem; color:var(--text-dim);
+    padding:12px; border-top:1px solid var(--line); font-size:.75rem; color:var(--text-dim);
     display:flex; justify-content:space-between; align-items:center;
   }
-  .gallery figcaption .expand{ color:var(--text-faint); }
-  .gallery a:hover figcaption .expand{ color:var(--green); }
+  .gallery a:hover figcaption{ color:var(--green); }
 
-  /* ---------- experience / education (log style) ---------- */
+
+  .proj-sub{ color:var(--text-dim); font-size:.85rem; margin-top:4px; font-weight:500; }
+  .role-line{ color:var(--text-dim); font-size:.9rem; margin-top:14px; }
+  .role-line b{ color:var(--green); font-weight:600; }
+  .skills-block{ margin-top:8px; padding-top:20px; border-top:1px dashed var(--line); }
+  .skills-block .k{ color:var(--text-dim); font-size:.8rem; font-weight:600; display:block; margin-bottom:12px; }
+  .skills-block .chip{ font-size:.8rem; padding:6px 12px; }
+  .status-badge{ font-size:.8rem; padding:8px 16px; border-radius:6px; border:1px solid var(--green); color:var(--green); background:rgba(74,222,128,0.08); display:inline-flex; align-items:center; gap:8px; }
+
+
+  .avail{ display:inline-flex; align-items:center; gap:10px; font-size:.8rem; color:var(--green); border:1px solid rgba(74,222,128,.35); background:rgba(74,222,128,.07); padding:6px 14px; border-radius:999px; margin-bottom:22px; font-weight:500; }
+  .avail i{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(74,222,128,.6); animation:pulse 2s infinite; }
+  @keyframes pulse{ 70%{ box-shadow:0 0 0 8px rgba(74,222,128,0);} 100%{ box-shadow:0 0 0 0 rgba(74,222,128,0);} }
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; max-width:620px; }
+  .stat{ border-left:2px solid var(--green); padding-left:14px; }
+  .stat .n{ font-size:1.05rem; font-weight:700; color:#fff; }
+  .stat .l{ font-size:.75rem; color:var(--text-dim); margin-top:2px; line-height:1.4; }
+  @media(max-width:520px){ .stats{ grid-template-columns:1fr; } }
+  .svc-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .svc{ padding:28px; }
+  .svc .ico{ width:40px; height:40px; border-radius:8px; background:rgba(74,222,128,.1); color:var(--green); display:flex; align-items:center; justify-content:center; margin-bottom:18px; font-weight:700; font-size:.9rem; }
+  .svc h3{ color:#fff; font-size:1.05rem; margin-bottom:10px; }
+  .svc p{ color:var(--text-dim); font-size:.88rem; line-height:1.7; }
+  .steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; counter-reset:step; }
+  .step{ border:1px solid var(--line); border-radius:10px; padding:22px 20px; background:var(--bg-panel); counter-increment:step; }
+  .step::before{ content:"0" counter(step); display:block; color:var(--green); font-weight:700; font-size:.85rem; margin-bottom:10px; }
+  .step h4{ color:#fff; font-size:.95rem; margin-bottom:8px; }
+  .step p{ color:var(--text-dim); font-size:.82rem; line-height:1.6; }
+  .cta-band{ text-align:left; }
+
+  /* ---------- experience / education ---------- */
   .split-two{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
   @media(max-width:820px){ .split-two{ grid-template-columns:1fr; } }
-  .log-title{ font-size:.72rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.1em; margin-bottom:16px; }
-  .log-item{ padding:14px 0; border-bottom:1px solid var(--line); font-size:.86rem; }
-  .log-item .tag{ color:var(--amber); font-size:.74rem; }
-  .log-item .role{ color:var(--text); font-weight:600; margin-top:4px; }
-  .log-item .org{ color:var(--cyan); font-size:.8rem; margin-top:2px; }
-  .log-item .desc{ color:var(--text-dim); font-size:.82rem; margin-top:8px; max-width:48ch; }
-
-  /* ---------- content / featured work ---------- */
-  .rec-row{ display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:.76rem; }
-  .rec-dot{ width:8px; height:8px; border-radius:50%; background:var(--red); animation:recpulse 1.4s infinite; }
-  @keyframes recpulse{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
-
-  .video-embed{ position:relative; aspect-ratio:16/9; background:#000; }
-  .video-embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .video-caption{ display:flex; justify-content:space-between; align-items:baseline; padding:12px 16px; border-top:1px solid var(--line); flex-wrap:wrap; gap:6px; font-size:.82rem; }
-  .video-caption .vtag{ color:var(--green); font-size:.7rem; }
-
-  .clip-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
-  @media(max-width:760px){ .clip-grid{ grid-template-columns:1fr; } }
-  .clip-card{
-    position:relative; aspect-ratio:4/5; border-radius:6px; overflow:hidden; border:1px solid var(--line);
-    background:var(--bg-panel-hi);
-    display:flex; flex-direction:column; justify-content:flex-end; padding:16px;
-    transition:transform .35s ease, border-color .35s ease;
-  }
-  .clip-card:hover{ transform:translateY(-6px); border-color:var(--green); }
-  .clip-card .play{
-    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    width:46px; height:46px; border-radius:50%; border:1px solid var(--line);
-    display:flex; align-items:center; justify-content:center; transition:all .3s;
-  }
-  .clip-card:hover .play{ background:var(--green); border-color:var(--green); }
-  .clip-card:hover .play svg{ fill:#04140a; }
-  .clip-card .vtag{ font-size:.68rem; color:var(--green); position:relative; z-index:1; }
-  .clip-card h4{ font-size:.88rem; margin-top:4px; position:relative; z-index:1; font-weight:600; }
-
-  .toolkit-row{ display:flex; flex-wrap:wrap; gap:9px; margin:18px 0; }
+  .log-title{ font-size:1.1rem; color:#fff; font-weight: 600; margin-bottom:20px; border-bottom: 1px solid var(--line); padding-bottom: 10px;}
+  .log-item{ padding:16px 0; border-bottom:1px solid var(--line); }
+  .log-item:last-child{ border-bottom: none; }
+  .log-item .tag{ color:var(--text-dim); font-size:.8rem; }
+  .log-item .role{ color:var(--text); font-weight:600; margin-top:6px; font-size: 1rem; }
+  .log-item .org{ color:var(--cyan); font-size:.85rem; margin-top:2px; }
+  .log-item .desc{ color:var(--text-dim); font-size:.9rem; margin-top:10px; max-width:50ch; line-height: 1.6; }
 
   /* ---------- contact ---------- */
-  .contact-lines .ln{ font-size:.92rem; }
-  .contact-lines .k{ color:var(--text-dim); }
-  .contact-lines a{ color:var(--green); }
-  .contact-lines a:hover{ color:var(--cyan); }
+  .contact-lines .ln{ font-size:.95rem; margin-bottom: 12px;}
+  .contact-lines .k{ color:var(--text-dim); display:inline-block; width: 100px;}
+  .contact-lines a{ color:var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: all 0.2s;}
+  .contact-lines a:hover{ color:var(--green); text-decoration-color: var(--green); }
 
-  footer{ border-top:1px solid var(--line); padding:30px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:.74rem; color:var(--text-faint); }
-  footer a:hover{ color:var(--green); }
-
-  :focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
-  @media(prefers-reduced-motion:reduce){
-    *{ animation:none !important; transition:none !important; }
-    html{ scroll-behavior:auto; }
-    .reveal{ opacity:1 !important; transform:none !important; }
-  }
+  footer{ border-top:1px solid var(--line); padding:32px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:.85rem; color:var(--text-dim); }
 </style>
 </head>
 <body>
 
 <header>
   <nav>
-    <div class="nav-left">
-      <div class="nav-dots"><span></span><span></span><span></span></div>
-      <div class="nav-brand"><b>Akinmoyero Bamidele</b></div>
-    </div>
+    <div class="nav-brand">Akinmoyero Bamidele</div>
     <ul class="navlinks" id="navlinks">
       <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#content">Content</a></li>
+      <li><a href="#process">Process</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="navtoggle" id="navtoggle" aria-label="Toggle menu">☰</button>
@@ -254,63 +221,89 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
-      <div class="term reveal">
-        <div class="term-bar">
-          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-          <span class="term-title">profile</span>
+      <div class="reveal">
+        <div class="avail"><i></i>Available for new projects</div>
+        <h1 style="font-size:clamp(1.8rem,4.2vw,2.5rem); font-weight:700; letter-spacing:-.02em; margin-bottom:16px; color:#fff; line-height: 1.25;">
+          Embedded systems, from schematic to production-ready hardware.
+        </h1>
+        <div style="font-size:1.1rem; margin-bottom:24px; color:var(--green); font-weight: 500;">
+          Akinmoyero Bamidele · Embedded Systems Engineer
         </div>
-        <div class="term-body">
-          <h1 style="font-size:clamp(1.8rem,4vw,2.6rem); font-weight:700; letter-spacing:-.01em; margin-bottom:14px;">Akinmoyero Bamidele</h1>
-          <div style="font-size:1rem; margin-bottom:6px;"><span class="accent">Embedded Systems Engineer</span></div>
-          <div style="font-size:1rem; margin-bottom:18px;"><span class="cyan">Video Editor &amp; Content Creator</span></div>
-          <p class="dim" style="max-width:48ch; margin-bottom:16px;">I design and build embedded systems — from PCB layout to firmware and IoT integration. I also shoot and edit short-form video, with an eye for pacing, sound design, and storytelling.</p>
-          <p class="dim" style="font-size:.85rem;">📍 Based in Lagos, Nigeria</p>
+        <p class="dim" style="max-width:56ch; margin-bottom:24px; font-size: 1.02rem;">
+          I help startups, product teams and makers turn ideas into reliable connected devices. Circuit design, multi-layer PCB layout, C/C++ firmware, IoT integration and 3D-printable enclosures, all handled end to end by one engineer.
+        </p>
+        <p class="dim" style="font-size:.9rem; display: flex; align-items: center; gap: 8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Based in Lagos, Nigeria · Working with clients remotely
+        </p>
+        <div class="hero-cta">
+          <a href="mailto:ecryste@gmail.com?subject=Project%20Inquiry" class="btn btn-solid">Start a Project</a>
+          <a href="#projects" class="btn btn-line">View My Work</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n">Since 2021</div><div class="l">Hands-on in embedded systems</div></div>
+          <div class="stat"><div class="n">4</div><div class="l">End-to-end builds in this portfolio</div></div>
+          <div class="stat"><div class="n">ESP32 · PIC · STM32</div><div class="l">Platforms I work with</div></div>
         </div>
       </div>
 
       <div class="webcam reveal">
-        <div class="term">
-          <div class="term-bar">
-            <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-            <span class="term-title">photo</span>
-          </div>
-          <div class="thumb">
-            <img src="assets/headshot.jpg" alt="Portrait of Akinmoyero Bamidele">
-          </div>
-        </div>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-solid">View Projects</a>
-          <a href="#content" class="btn btn-line">Watch My Work</a>
+        <div class="thumb">
+          <img src="assets/headshot.jpg" alt="Portrait of Akinmoyero Bamidele" onerror="this.onerror=null; this.src='https://placehold.co/400x500/1e1e1e/4ade80?text=Akinmoyero+Bamidele';">
         </div>
       </div>
     </div>
   </div>
-
 </section>
 
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title">What I work with</h2>
-      <p class="sec-sub">Two crafts, one instinct: find what's not working, and cut it — whether that's a bad edit or a bad circuit.</p>
+      <h2 class="sec-title">Skills &amp; Tools</h2>
+      <p class="sec-sub">A focused hardware and firmware toolkit, chosen for reliability, manufacturability and practical design.</p>
     </div>
     <div class="about-grid reveal">
       <div class="kv">
-        <span class="k">// languages</span>
+        <span class="k">Spoken Languages</span>
         <div class="chip-row">
-          <span class="chip">English</span><span class="chip">Yoruba</span><span class="chip">French</span>
+          <span class="chip">English (Professional)</span>
+          <span class="chip">Yoruba (Native)</span>
+          <span class="chip">French (Basic)</span>
         </div>
       </div>
       <div class="kv">
-        <span class="k">// embedded systems toolkit</span>
+        <span class="k">Hardware, Firmware &amp; IoT Stack</span>
         <div class="chip-row">
-          <span class="chip">PCB Design</span><span class="chip">Embedded Systems</span>
-          <span class="chip">Industrial &amp; Home Automation</span><span class="chip">IoT</span>
-          <span class="chip">C Language</span><span class="chip">Python</span>
-          <span class="chip">MATLAB</span><span class="chip">PIC Microcontrollers</span>
+          <span class="chip">Schematic Capture &amp; PCB Layout</span>
+          <span class="chip">KiCad (ERC/DRC verified)</span>
+          <span class="chip">SolidWorks (3D enclosures)</span>
+          <span class="chip">Embedded Systems (C/C++)</span>
+          <span class="chip">Microcontrollers (PIC, ESP32, STM32)</span>
+          <span class="chip">Industrial &amp; Home Automation</span>
+          <span class="chip">IoT Architecture (Blynk, ThingSpeak)</span>
+          <span class="chip">Python</span>
+          <span class="chip">MATLAB &amp; Simulation</span>
+          <span class="chip">UART / SPI / I2C Protocols</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">What I Can Build for You</h2>
+      <p class="sec-sub">One engineer across the whole hardware stack means fewer hand-offs, fewer surprises and a product that works as one system.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="card svc"><div class="ico">PCB</div><h3>Schematic &amp; PCB Design</h3><p>Clean schematics and multi-layer layouts in KiCad, checked with ERC/DRC and laid out with noise-sensitive analog sections in mind.</p></div>
+      <div class="card svc"><div class="ico">{ }</div><h3>Embedded Firmware</h3><p>Robust C/C++ firmware for ESP32, PIC and STM32, including UART, SPI and I2C peripherals, sensors, actuators and control logic.</p></div>
+      <div class="card svc"><div class="ico">IoT</div><h3>IoT &amp; Remote Monitoring</h3><p>Wi-Fi and BLE connected devices with cloud logging and mobile dashboards (Blynk, ThingSpeak) so you can monitor and control from anywhere.</p></div>
+      <div class="card svc"><div class="ico">3D</div><h3>Enclosure Design</h3><p>3D-printable SolidWorks housings with mounting posts, cable cutouts and lid tabs, designed around your board and use case.</p></div>
+      <div class="card svc"><div class="ico">AC</div><h3>Automation &amp; Control</h3><p>Industrial and home automation controllers: MOSFET and opto-isolated relay switching, sensor-driven rules and manual override.</p></div>
     </div>
   </div>
 </section>
@@ -319,98 +312,212 @@
 <section id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title">Selected engineering builds</h2>
-      <p class="sec-sub">Embedded and IoT systems designed end-to-end — from schematic and PCB to firmware and control logic.</p>
+      <h2 class="sec-title">Selected Projects</h2>
+      <p class="sec-sub">Embedded and IoT systems designed end to end, from schematic and PCB to firmware, control logic and enclosure.</p>
     </div>
 
-    <div class="reveal">
-      <div class="proj-row">
-        <span class="name">smart-home-automation-system/</span>
-        <span class="meta">IoT · Automation · Mobile Control</span>
+    <!-- PROJECT: ESP32-S3 WEIGHING & RFID CONTROLLER -->
+    <div class="card proj-detail reveal">
+      <div class="proj-header-action">
+        <div>
+          <h3 style="font-size:1.5rem; color:#fff;">ESP32-S3 IoT Weighing &amp; RFID Controller</h3>
+          <div class="proj-sub">PCB + 3D-Printable Enclosure</div>
+          <div class="proj-tags-inline"><span>ESP32-S3</span><span>HX711</span><span>RC522 RFID</span><span>KiCad</span><span>SolidWorks</span></div>
+        </div>
+        <span class="status-badge">● Status: Design complete</span>
+      </div>
+      <p class="role-line"><b>My role:</b> Sole Engineer: Schematic, PCB layout, 3D modeling. Hardware &amp; Enclosure Design Engineer.</p>
+      <p class="desc">End-to-end hardware engineering for an ESP32-S3 weighing and RFID controller, built from schematic to production-ready enclosure. Features an HX711 load-cell amplifier, SPI RC522 reader, screw terminals, and reverse-polarity-protected 7805 battery power. Delivered two ERC/DRC-verified KiCad PCB layouts: a modular version and an integrated design minimizing load-cell noise. Modeled a 3D-printable SolidWorks housing with mounting posts, cable cutouts, lid tabs, and a low-profile RFID scan zone.</p>
+
+      <div class="spec-grid">
+        <div class="spec-item"><span class="k">Core Controller</span><span class="v">ESP32-S3</span></div>
+        <div class="spec-item"><span class="k">Weighing</span><span class="v">HX711 load-cell amplifier</span></div>
+        <div class="spec-item"><span class="k">Identification</span><span class="v">SPI RC522 RFID reader</span></div>
+        <div class="spec-item"><span class="k">Power</span><span class="v">7805 regulator, reverse-polarity-protected battery input</span></div>
+        <div class="spec-item"><span class="k">PCB Layouts</span><span class="v">Two ERC/DRC-verified KiCad designs (modular + integrated)</span></div>
+        <div class="spec-item"><span class="k">Enclosure</span><span class="v">3D-printable SolidWorks housing</span></div>
+      </div>
+
+      <div class="gallery">
+        <a href="assets/projects/rfid-enclosure-closed.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/rfid-enclosure-closed.png" alt="Enclosure, closed" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=Enclosure';"></div>
+          <figcaption><span>Enclosure: Closed</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/rfid-enclosure-exploded.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/rfid-enclosure-exploded.png" alt="Enclosure, exploded view" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=Exploded+View';"></div>
+          <figcaption><span>Enclosure: Exploded View</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/rfid-enclosure-section.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/rfid-enclosure-section.png" alt="Enclosure, section view" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=Section+View';"></div>
+          <figcaption><span>Enclosure: Section View</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/rfid-schematic.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/rfid-schematic.png" alt="Full schematic" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=Schematic';"></div>
+          <figcaption><span>Schematic Diagram</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/rfid-pcb-front.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/rfid-pcb-front.png" alt="PCB front copper" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=PCB+Front';"></div>
+          <figcaption><span>PCB Layout: Front Copper</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/rfid-pcb-back.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/rfid-pcb-back.png" alt="PCB back copper" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=PCB+Back';"></div>
+          <figcaption><span>PCB Layout: Back Copper</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/rfid-3d-front.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/rfid-3d-front.png" alt="3D board view, front" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=3D+Front';"></div>
+          <figcaption><span>3D Board View: Front</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/rfid-3d-back.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/rfid-3d-back.png" alt="3D board view, back" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=3D+Back';"></div>
+          <figcaption><span>3D Board View: Back</span><span>↗</span></figcaption>
+        </a>
+      </div>
+
+      <div class="skills-block">
+        <span class="k">Skills &amp; Deliverables</span>
+        <div class="chip-row"><span class="chip">Embedded System</span><span class="chip">3D Design</span><span class="chip">Circuit Design</span><span class="chip">Internet of Things</span><span class="chip">ESP32</span></div>
       </div>
     </div>
-    <p class="dim reveal" style="font-size:.85rem; margin-top:14px; max-width:60ch;">Allows users to control home appliances from any location via their phone, with a fully automatic mode.</p>
 
-    <!-- HYDROPONIC GREENHOUSE MONITORING SYSTEM -->
-    <div class="proj-detail reveal">
-      <div class="term">
-        <div class="term-bar">
-          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-          <span class="term-title">Hydroponic Greenhouse Monitor</span>
+    <!-- PROJECT: SMART HYDROPONIC GREENHOUSE -->
+    <div class="card proj-detail reveal">
+      <div class="proj-header-action">
+        <div>
+          <h3 style="font-size:1.5rem; color:#fff;">Smart Hydroponic Greenhouse Monitor &amp; Controller</h3>
+          <div class="proj-sub">ESP32-S3 + Blynk</div>
+          <div class="proj-tags-inline"><span>ESP32-S3</span><span>Blynk IoT</span><span>BME280</span><span>MOSFET Control</span><span>Embedded C/C++</span></div>
         </div>
-        <div class="term-body">
-          <div class="proj-tags-inline"><span>ESP32-S3</span><span>Blynk</span><span>Automation</span></div>
-          <h3 style="font-size:1.3rem; margin-top:6px;">Hydroponic Greenhouse Monitoring System</h3>
-          <p class="desc">A soil-less hydroponic system built around an ESP32-S3 that monitors and automates the conditions plants need to grow. Environmental and nutrient-level sensors drive automatic climate and irrigation control, while a companion app gives full visibility and manual override from anywhere.</p>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-repo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View GitHub / Code
+        </a>
+      </div>
+      <p class="role-line"><b>My role:</b> Embedded Systems Engineer: Circuit Design, Firmware &amp; IoT Integration</p>
+      <p class="desc">Growing without soil means water and nutrient levels, temperature, and light all have to stay right, and checking by hand doesn’t scale. I built a prototype smart hydroponic greenhouse around an ESP32-S3 that monitors temperature, humidity, pressure (BME280), light (LDR), and nutrient tank level (HC-SR04). It controls two DC fans, a grow light, and a pump through MOSFETs, so it reacts to changing conditions on its own, while a Blynk mobile dashboard lets you watch and step in from anywhere. I handled the circuit design, firmware (C/C++), and app setup end to end.</p>
 
-          <div class="spec-grid">
-            <div class="spec-item"><span class="k">core controller</span><span class="v">ESP32-S3</span></div>
-            <div class="spec-item"><span class="k">climate sensing</span><span class="v">BME280 — temperature, humidity &amp; pressure</span></div>
-            <div class="spec-item"><span class="k">ventilation</span><span class="v">Dual fans, auto-switched on temperature threshold</span></div>
-            <div class="spec-item"><span class="k">lighting</span><span class="v">LDR-based light sensing with automated grow light</span></div>
-            <div class="spec-item"><span class="k">nutrient delivery</span><span class="v">Liquid-fed (soil-less); ultrasonic level sensing with automated pump</span></div>
-            <div class="spec-item"><span class="k">remote control</span><span class="v">Live monitoring &amp; manual override via the Blynk app</span></div>
-            <div class="spec-item"><span class="k">local display</span><span class="v">Onboard 16×2 LCD</span></div>
-          </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="k">Core Controller</span><span class="v">ESP32-S3 Microcontroller</span></div>
+        <div class="spec-item"><span class="k">Climate Sensing</span><span class="v">BME280 (Temp, Humidity, Pressure)</span></div>
+        <div class="spec-item"><span class="k">Light Sensing</span><span class="v">LDR</span></div>
+        <div class="spec-item"><span class="k">Nutrient Tank Level</span><span class="v">HC-SR04 ultrasonic sensor</span></div>
+        <div class="spec-item"><span class="k">Actuation</span><span class="v">2 DC fans, grow light &amp; pump via MOSFETs</span></div>
+        <div class="spec-item"><span class="k">Remote Control</span><span class="v">Blynk mobile dashboard</span></div>
+      </div>
 
-          <div class="gallery">
-            <a href="assets/projects/hydro-schematic.png" target="_blank" rel="noopener noreferrer">
-              <div class="thumb"><img src="assets/projects/hydro-schematic.png" alt="Hydroponic system schematic"></div>
-              <figcaption><span>schematic.png</span><span class="expand">↗ open</span></figcaption>
-            </a>
-            <a href="assets/projects/hydro-pcb.png" target="_blank" rel="noopener noreferrer">
-              <div class="thumb"><img src="assets/projects/hydro-pcb.png" alt="Hydroponic system PCB layout"></div>
-              <figcaption><span>pcb_layout.png</span><span class="expand">↗ open</span></figcaption>
-            </a>
-            <a href="assets/projects/hydro-board-1.jpg" target="_blank" rel="noopener noreferrer">
-              <div class="thumb"><img src="assets/projects/hydro-board-1.jpg" alt="Assembled hydroponic system board, top view"></div>
-              <figcaption><span>board_top.jpg</span><span class="expand">↗ open</span></figcaption>
-            </a>
-            <a href="assets/projects/hydro-board-2.jpg" target="_blank" rel="noopener noreferrer">
-              <div class="thumb"><img src="assets/projects/hydro-board-2.jpg" alt="Assembled hydroponic system board, alternate angle"></div>
-              <figcaption><span>board_alt.jpg</span><span class="expand">↗ open</span></figcaption>
-            </a>
-          </div>
-        </div>
+      <div class="gallery">
+        <a href="assets/projects/hydro-schematic.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/hydro-schematic.png" alt="Schematic" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=Schematic';"></div>
+          <figcaption><span>Schematic Diagram</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/hydro-pcb-top.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/hydro-pcb-top.png" alt="PCB top layer" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=PCB+Top';"></div>
+          <figcaption><span>PCB Layout: Top Layer</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/hydro-pcb-bottom.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/hydro-pcb-bottom.png" alt="PCB bottom layer" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=PCB+Bottom';"></div>
+          <figcaption><span>PCB Layout: Bottom Layer</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/hydro-3d-front.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/hydro-3d-front.png" alt="3D board view, front" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=3D+Front';"></div>
+          <figcaption><span>3D Board View: Front</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/hydro-3d-back.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/hydro-3d-back.png" alt="3D board view, back" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=3D+Back';"></div>
+          <figcaption><span>3D Board View: Back</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/hydro-3d-angle.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/hydro-3d-angle.png" alt="3D board view, angled" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=3D+Angled';"></div>
+          <figcaption><span>3D Board View: Angled</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/hydro-board-1.jpg" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/hydro-board-1.jpg" alt="Assembled prototype board" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/4ade80?text=Prototype';"></div>
+          <figcaption><span>Assembled Prototype</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/hydro-board-2.jpg" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/hydro-board-2.jpg" alt="Assembled prototype board, second view" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/4ade80?text=Prototype';"></div>
+          <figcaption><span>Assembled Prototype: View 2</span><span>↗</span></figcaption>
+        </a>
+      </div>
+
+      <div class="skills-block">
+        <span class="k">Skills &amp; Deliverables</span>
+        <div class="chip-row"><span class="chip">Embedded System</span><span class="chip">PCB Design</span><span class="chip">Circuit Design</span><span class="chip">Internet of Things</span><span class="chip">Microcontroller</span></div>
       </div>
     </div>
 
-    <!-- SMART ENERGY MONITORING SYSTEM -->
-    <div class="proj-detail reveal">
-      <div class="term">
-        <div class="term-bar">
-          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-          <span class="term-title">Smart Energy Monitoring System</span>
+    <!-- PROJECT 2 -->
+    <div class="card proj-detail reveal">
+      <div class="proj-header-action">
+        <div>
+          <h3 style="font-size:1.5rem; color:#fff;">Smart Energy Monitoring System</h3>
+          <div class="proj-tags-inline"><span>PIC16F876A</span><span>ThingSpeak</span><span>PZEM-004T</span><span>Embedded C</span></div>
         </div>
-        <div class="term-body">
-          <div class="proj-tags-inline"><span>PIC16F876A</span><span>ThingSpeak</span><span>PZEM-004T</span></div>
-          <h3 style="font-size:1.3rem; margin-top:6px;">Smart Energy Monitoring System</h3>
-          <p class="desc">A microcontroller-based energy monitor built around a PIC16F876A that measures key electrical parameters and pushes them to the cloud for remote tracking. An ESP8266 module handles connectivity, controlled by the PIC over UART using AT commands.</p>
-
-          <div class="spec-grid">
-            <div class="spec-item"><span class="k">core controller</span><span class="v">PIC16F876A</span></div>
-            <div class="spec-item"><span class="k">measurement</span><span class="v">PZEM-004T — voltage, current, power, energy, frequency &amp; power factor</span></div>
-            <div class="spec-item"><span class="k">connectivity</span><span class="v">ESP8266, driven via UART using AT commands</span></div>
-            <div class="spec-item"><span class="k">cloud logging</span><span class="v">Readings logged to ThingSpeak</span></div>
-            <div class="spec-item"><span class="k">local display</span><span class="v">Onboard LCD</span></div>
-          </div>
-
-          <div class="gallery">
-            <a href="assets/projects/energy-schematic.png" target="_blank" rel="noopener noreferrer">
-              <div class="thumb"><img src="assets/projects/energy-schematic.png" alt="Energy monitoring system schematic"></div>
-              <figcaption><span>schematic.png</span><span class="expand">↗ open</span></figcaption>
-            </a>
-            <a href="assets/projects/energy-pcb.png" target="_blank" rel="noopener noreferrer">
-              <div class="thumb"><img src="assets/projects/energy-pcb.png" alt="Energy monitoring system PCB layout"></div>
-              <figcaption><span>pcb_layout.png</span><span class="expand">↗ open</span></figcaption>
-            </a>
-            <a href="assets/projects/energy-3dview-cropped.png" target="_blank" rel="noopener noreferrer">
-              <div class="thumb"><img src="assets/projects/energy-3dview-cropped.png" alt="Energy monitoring system 3D board view"></div>
-              <figcaption><span>3d_view.png</span><span class="expand">↗ open</span></figcaption>
-            </a>
-          </div>
-        </div>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-repo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View GitHub / Code
+        </a>
       </div>
+      <p class="desc">A microcontroller-based energy monitor built around a PIC16F876A that measures key electrical parameters and pushes them to the cloud for remote tracking. An ESP8266 module handles connectivity, controlled by the PIC over UART using custom AT commands.</p>
+
+      <div class="spec-grid">
+        <div class="spec-item"><span class="k">Core Controller</span><span class="v">PIC16F876A Microcontroller</span></div>
+        <div class="spec-item"><span class="k">Measurement</span><span class="v">PZEM-004T (V, I, P, Hz)</span></div>
+        <div class="spec-item"><span class="k">Connectivity</span><span class="v">ESP8266 via UART</span></div>
+        <div class="spec-item"><span class="k">Cloud Logging</span><span class="v">Real-time to ThingSpeak</span></div>
+      </div>
+
+      <div class="gallery">
+        <a href="assets/projects/energy-schematic.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/energy-schematic.png" alt="Schematic" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=Schematic';"></div>
+          <figcaption><span>Schematic Diagram</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/energy-pcb.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/energy-pcb.png" alt="PCB layout" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/38bdf8?text=PCB+Layout';"></div>
+          <figcaption><span>PCB Layout</span><span>↗</span></figcaption>
+        </a>
+        <a href="assets/projects/energy-3dview-cropped.png" target="_blank" rel="noopener noreferrer">
+          <div class="thumb"><img src="assets/projects/energy-3dview-cropped.png" alt="3D view" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1e1e1e/4ade80?text=3D+View';"></div>
+          <figcaption><span>3D Board View</span><span>↗</span></figcaption>
+        </a>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="card proj-detail reveal">
+      <div class="proj-header-action">
+        <div>
+          <h3 style="font-size:1.5rem; color:#fff;">Smart Home Automation &amp; Control System</h3>
+          <div class="proj-tags-inline"><span>IoT</span><span>Relay Array</span><span>Wi-Fi/BLE</span><span>Mobile Dashboard</span></div>
+        </div>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-repo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View GitHub / Code
+        </a>
+      </div>
+      <p class="desc">An intelligent power distribution and home automation controller that enables remote switching of high-power AC loads via a mobile device alongside an autonomous sensor-driven rule engine for localized control.</p>
+
+      <div class="spec-grid">
+        <div class="spec-item"><span class="k">Control Unit</span><span class="v">ESP32 Dual-Core SoC</span></div>
+        <div class="spec-item"><span class="k">Power Switching</span><span class="v">Opto-Isolated 4-Channel Relay</span></div>
+        <div class="spec-item"><span class="k">Safety</span><span class="v">Flyback diode isolation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">How I Work</h2>
+      <p class="sec-sub">A clear, repeatable path from your idea to a working, documented design.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h4>Scope</h4><p>We define what the device must do, its sensors, power, connectivity and constraints.</p></div>
+      <div class="step"><h4>Schematic</h4><p>Circuit design with protection and component choices that suit the job.</p></div>
+      <div class="step"><h4>PCB Layout</h4><p>Layout in KiCad, verified with ERC/DRC before anything is handed over.</p></div>
+      <div class="step"><h4>Firmware</h4><p>C/C++ firmware and IoT integration, tested against the real hardware.</p></div>
+      <div class="step"><h4>Enclosure &amp; Handover</h4><p>3D-printable housing and the design files you need to build or reorder.</p></div>
     </div>
   </div>
 </section>
@@ -419,114 +526,52 @@
 <section id="experience">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title">Experience &amp; education</h2>
+      <h2 class="sec-title">Experience &amp; Education</h2>
     </div>
     <div class="split-two">
-      <div class="reveal">
-        <div class="log-title">// experience</div>
+      <div class="card reveal">
+        <div class="log-title">Experience</div>
         <div class="log-item">
-          <div class="tag">[2024 — 2026]</div>
+          <div class="tag">2024 — 2026</div>
           <div class="role">Embedded Engineer</div>
-          <div class="org">Opstep Engineering Ltd.</div>
-          <p class="desc">Left to gain professional experience as an entrepreneur, running a startup while continuing to apply embedded systems expertise.</p>
+          <div class="org">Independent / Contract</div>
+          <p class="desc">Deliver custom embedded systems and hardware prototypes for clients, covering circuit design, PCB layout, firmware and enclosure design.</p>
         </div>
         <div class="log-item">
-          <div class="tag">[2022 — 2024]</div>
+          <div class="tag">2022 — 2024</div>
           <div class="role">Embedded Engineer</div>
           <div class="org">Opstep Engineering Ltd.</div>
-          <p class="desc">Designed embedded projects, tutored students, and built complete embedded systems for clients and internal products.</p>
+          <p class="desc">Designed and built complete embedded systems for clients and internal products, and trained students in embedded development.</p>
         </div>
         <div class="log-item">
-          <div class="tag">[2021 — 2022]</div>
+          <div class="tag">2021 — 2022</div>
           <div class="role">Intern</div>
           <div class="org">Opstep Engineering Ltd.</div>
-          <p class="desc">Spent over six months learning and practicing embedded circuit design, and learnt C for coding PIC microcontrollers.</p>
+          <p class="desc">Over six months of hands-on training in embedded circuit design and C programming for PIC microcontrollers.</p>
         </div>
       </div>
-      <div class="reveal" id="education">
-        <div class="log-title">// education</div>
+      <div class="card reveal" id="education">
+        <div class="log-title">Education</div>
         <div class="log-item">
-          <div class="tag">[2025]</div>
-          <div class="role">MATLAB Onramp</div>
-          <div class="org">MATLAB</div>
-          <p class="desc">Completed an Introduction to MATLAB course covering the basics and essentials, including running basic simulations.</p>
-        </div>
-        <div class="log-item">
-          <div class="tag">[2023 — Present]</div>
+          <div class="tag">2023 — Present (Expected 2028)</div>
           <div class="role">B.Eng Mechanical Engineering</div>
           <div class="org">Federal University of Technology, Minna</div>
-          <p class="desc">Five-year mechanical engineering programme; expected completion in 2028.</p>
+          <p class="desc">Core engineering curriculum covering mechanics, control systems, and electronics integration.</p>
         </div>
         <div class="log-item">
-          <div class="tag">[2022]</div>
+          <div class="tag">2025</div>
+          <div class="role">MATLAB Onramp</div>
+          <div class="org">MathWorks</div>
+          <p class="desc">Completed an Introduction to MATLAB course covering the basics and essentials, including running simulations.</p>
+        </div>
+        <div class="log-item">
+          <div class="tag">2022</div>
           <div class="role">B.Tech Mechanical Engineering (OND)</div>
           <div class="org">Yaba College of Technology</div>
-          <p class="desc">Studied Mechanical Engineering at OND level before transferring to Federal University of Technology, Minna.</p>
-        </div>
-        <div class="log-item">
-          <div class="tag">[2017 — 2020]</div>
-          <div class="role">Senior School Certificate Examination</div>
-          <div class="org">Olu's College</div>
-          <p class="desc">Completed senior secondary education and sat the WAEC exams.</p>
+          <p class="desc">Foundational studies in Mechanical Engineering prior to university transfer.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CONTENT CREATION -->
-<section id="content">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="rec-row"><span class="rec-dot"></span><span class="dim">// now editing</span></div>
-      <h2 class="sec-title">Featured work</h2>
-      <p class="sec-sub">Selected video edits — led by my football submission reel. Full catalog is on TikTok.</p>
-    </div>
-
-    <div class="term reveal">
-      <div class="term-bar">
-        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-        <span class="term-title">Featured Edit — Job Submission</span>
-      </div>
-      <div class="video-embed">
-        <iframe src="https://drive.google.com/file/d/162LOd-hFQklOMk73bjgMY8isGu5BV80e/preview" allow="autoplay; fullscreen" allowfullscreen title="Featured video edit by Akinmoyero Bamidele"></iframe>
-      </div>
-      <div class="video-caption">
-        <div><span class="vtag">⚽ featured edit</span><div>Football Highlight Reel — Submission Cut</div></div>
-        <a href="https://drive.google.com/file/d/162LOd-hFQklOMk73bjgMY8isGu5BV80e/view" target="_blank" rel="noopener noreferrer" class="cyan">Open video ↗</a>
-      </div>
-    </div>
-
-    <div class="clip-grid reveal">
-      <a href="https://www.tiktok.com/@cryste._" target="_blank" rel="noopener noreferrer" class="clip-card">
-        <span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#d3ddd8"><path d="M8 5v14l11-7z"/></svg></span>
-        <div class="vtag">Neymar Edit</div>
-        <h4>Highlight Cut</h4>
-      </a>
-      <a href="https://www.tiktok.com/@cryste._" target="_blank" rel="noopener noreferrer" class="clip-card">
-        <span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#d3ddd8"><path d="M8 5v14l11-7z"/></svg></span>
-        <div class="vtag">Luiz Díaz Edit</div>
-        <h4>Highlight Cut</h4>
-      </a>
-      <a href="https://www.tiktok.com/@cryste._" target="_blank" rel="noopener noreferrer" class="clip-card">
-        <span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#d3ddd8"><path d="M8 5v14l11-7z"/></svg></span>
-        <div class="vtag">More Edits</div>
-        <h4>Full Catalog</h4>
-      </a>
-    </div>
-
-    <div class="kv reveal" style="margin-top:32px;">
-      <span class="k">// content creation toolkit</span>
-      <div class="toolkit-row">
-        <span class="chip">CapCut</span><span class="chip">Adobe After Effects</span><span class="chip">DaVinci Resolve</span>
-        <span class="chip">Adobe Photoshop</span><span class="chip">Adobe Premiere Pro</span>
-      </div>
-    </div>
-
-    <a class="btn btn-solid reveal" href="https://www.tiktok.com/@cryste._" target="_blank" rel="noopener noreferrer">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82c-1.02-.9-1.65-2.2-1.65-3.63h-3.03v13.6c0 1.65-1.34 3-3 3s-3-1.35-3-3 1.34-3 3-3c.28 0 .55.04.8.11V9.9a6.02 6.02 0 0 0-.8-.05 6 6 0 1 0 6 6V9.4a8.6 8.6 0 0 0 4.71 1.4V7.77a4.85 4.85 0 0 1-3.03-1.95z"/></svg>
-      Watch on TikTok
-    </a>
   </div>
 </section>
 
@@ -534,21 +579,30 @@
 <section id="contact">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title">Let's build something</h2>
+      <h2 class="sec-title">Have a Hardware Project in Mind?</h2>
+      <p class="sec-sub">Tell me what you are building and I will help you scope it. Available for freelance projects, contract work and full-time roles.</p>
     </div>
-    <div class="term reveal">
-      <div class="term-bar">
-        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-        <span class="term-title">Contact</span>
-      </div>
-      <div class="term-body contact-lines">
-        <div class="ln"><span class="k">phone</span> ......... <a href="tel:+2347017080774">+234 701 708 0774</a></div>
-        <div class="ln"><span class="k">email</span> ......... <a href="mailto:ecryste@gmail.com">ecryste@gmail.com</a></div>
-        <div class="ln"><span class="k">location</span> ...... Based in Lagos, Nigeria</div>
-        <div class="ln"><span class="k">tiktok</span> ........ <a href="https://www.tiktok.com/@cryste._" target="_blank" rel="noopener noreferrer">@cryste._</a></div>
-        <div class="ln"><span class="k">reference</span> ..... Engnr Oke Opeyemi — CEO, Opstep Engineering Ltd.</div>
-        <div class="ln" style="padding-left:9.5ch;"><a href="tel:+2348029330366">+234 802 933 0366</a> · <a href="mailto:contact@opstep.com">contact@opstep.com</a></div>
-        <div class="ln" style="margin-top:14px;"><span class="cursor-blink"></span></div>
+    <div class="card reveal">
+      <div class="contact-lines">
+        <div class="ln"><span class="k">Phone:</span> <a href="tel:+2347017080774">+234 701 708 0774</a></div>
+        <div class="ln"><span class="k">Email:</span> <a href="mailto:ecryste@gmail.com">ecryste@gmail.com</a></div>
+        <div class="ln"><span class="k">Location:</span> Lagos, Nigeria</div>
+        
+        <div class="contact-actions" style="margin: 32px 0; display: flex; flex-wrap: wrap; gap: 16px;">
+          <a href="mailto:ecryste@gmail.com?subject=Project%20Inquiry" class="btn-contact">
+            Email Me
+          </a>
+          <a href="https://wa.me/2347017080774" target="_blank" rel="noopener noreferrer" class="btn-contact">
+            Message on WhatsApp
+          </a>
+        </div>
+
+        <div style="margin: 32px 0; border-top: 1px dashed var(--line); padding-top: 32px;">
+          <h4 style="color:#fff; margin-bottom: 6px; font-size: 1.1rem; font-weight: 600;">Professional Reference</h4>
+          <p class="dim" style="margin-bottom: 16px;">Engnr Oke Opeyemi (CEO, Opstep Engineering Ltd.)</p>
+          <div class="ln"><span class="k">Phone:</span> <a href="tel:+2348029330366">+234 802 933 0366</a></div>
+          <div class="ln"><span class="k">Email:</span> <a href="mailto:contact@opstep.com">contact@opstep.com</a></div>
+        </div>
       </div>
     </div>
   </div>
